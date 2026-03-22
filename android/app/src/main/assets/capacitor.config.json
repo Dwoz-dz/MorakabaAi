@@ -1,0 +1,8 @@
+{
+	"appId": "com.morakaba.app",
+	"appName": "MORAKABA",
+	"webDir": "dist",
+	"server": {
+		"androidScheme": "https"
+	}
+}

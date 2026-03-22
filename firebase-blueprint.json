@@ -1,0 +1,58 @@
+{
+  "entities": {
+    "Employee": {
+      "title": "Employee",
+      "description": "A member of the organization",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Full name" },
+        "email": { "type": "string", "format": "email", "description": "Email address" },
+        "rank": { "type": "string", "description": "Military or organizational rank" },
+        "group_name": { "type": "string", "description": "Assigned group or unit" },
+        "role": { "type": "string", "enum": ["ADMIN", "MEMBER"], "description": "User role for access control" },
+        "status": { "type": "string", "enum": ["ACTIVE", "FROZEN", "DISMISSED"], "description": "Current status" }
+      },
+      "required": ["name", "rank", "group_name"]
+    },
+    "WeeklyRestAssignment": {
+      "title": "Weekly Rest Assignment",
+      "description": "Assignment of weekly rest days to an employee",
+      "type": "object",
+      "properties": {
+        "employee_id": { "type": "string", "description": "Reference to the employee" },
+        "employee_name": { "type": "string", "description": "Name of the employee at time of assignment" },
+        "week_date": { "type": "string", "description": "The date of the weekend (Friday/Saturday)" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED"], "description": "Status of the rest assignment" }
+      },
+      "required": ["employee_id", "employee_name", "week_date"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "A message sent to one or all employees",
+      "type": "object",
+      "properties": {
+        "employee_id": { "type": "string", "description": "Target employee (optional if target is ALL)" },
+        "title": { "type": "string", "description": "Notification title" },
+        "message": { "type": "string", "description": "Notification body" },
+        "target": { "type": "string", "enum": ["ALL", "ADMIN", "MEMBER"], "description": "Target audience" },
+        "status": { "type": "string", "enum": ["SENT", "DRAFT"], "description": "Delivery status" },
+        "is_read": { "type": "boolean", "description": "Whether the notification has been read" }
+      },
+      "required": ["title", "message"]
+    }
+  },
+  "firestore": {
+    "/employees": {
+      "schema": "Employee",
+      "description": "Collection of all employees"
+    },
+    "/weekly_rest_assignments": {
+      "schema": "WeeklyRestAssignment",
+      "description": "History and current assignments of weekly rest"
+    },
+    "/notifications": {
+      "schema": "Notification",
+      "description": "System and targeted notifications"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "MORAKABA - نظام المراقبة",
+  "description": "نظام المراقبة والإدارة المتكامل - تطبيق موبايل متطور لإدارة الموظفين والعمليات",
+  "requestFramePermissions": ["camera", "microphone", "geolocation"]
+}
